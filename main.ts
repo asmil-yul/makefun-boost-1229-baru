@@ -72,6 +72,10 @@ if (new Set(ids).size !== ids.length) {
   throw new Error(`ID post dobel ditemukan: ${ids.join(", ")}`);
 }
 
+if (new Set(posts).size !== posts.length) {
+  throw new Error("URL post dobel ditemukan di POSTS.json.");
+}
+
 // Salin buffer mentah (bukan hasil stringify ulang) agar byte-for-byte sama.
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "POSTS.json"), raw);
